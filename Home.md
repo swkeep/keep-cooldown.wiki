@@ -58,7 +58,25 @@ CD.resetCooldownUsage(id)
 ```lua
 CD.countActiveCooldowns()
 ```
+## cooldown state change events
+* there are two events that are triggered by changes in the state of cooldowns.
+* keep-cooldown:server:cooldownStateChange and keep-cooldown:client:cooldownStateChange
+* the first arg is state and the second one is Id of cooldown
 
+```lua
+-- client-side-event
+RegisterNetEvent('keep-cooldown:client:cooldownStateChange', function(CD, ID)
+     print(CD, ID)
+end)
+
+```
+
+```lua
+-- server-side-event
+AddEventHandler('keep-cooldown:server:cooldownStateChange', function(CD, ID)
+     print(CD, ID)
+end)
+```
 # Examples
 * client-side
 ```lua
